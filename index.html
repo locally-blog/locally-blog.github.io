@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101715">
+  <link rel="icon" type="image/svg+xml" href="./locally-blog-mark.svg">
+  <meta name="description" content="A private, local-first writing studio for drafting, organizing, styling, and exporting your blog posts.">
+  <title>Locally Blog — Your private writing space</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101715;
+      --bg-soft: #141e1b;
+      --panel: #192522;
+      --panel-raised: #202e29;
+      --paper: #1b2824;
+      --ink: #edf4ef;
+      --muted: #a1b2a8;
+      --muted-2: #7e9187;
+      --line: #30423a;
+      --accent: #8bc8ad;
+      --accent-strong: #a7dfc2;
+      --accent-ink: #10251c;
+      --accent-soft: #223a30;
+      --shadow: 0 28px 80px rgba(0, 0, 0, .34);
+      --radius: 18px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; background: var(--bg); }
+    body {
+      min-width: 320px;
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 82% 16%, rgba(69, 119, 91, .15), transparent 34rem),
+        radial-gradient(ellipse at 8% 48%, rgba(48, 91, 77, .11), transparent 30rem),
+        var(--bg);
+      font: 16px/1.65 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: inherit; }
+    a:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 4px; border-radius: 6px; }
+    .wrap { width: min(1160px, calc(100% - 64px)); margin-inline: auto; }
+
+    .nav {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-bottom: 1px solid rgba(173, 202, 185, .12);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-size: 16px; font-weight: 760; letter-spacing: -.035em; }
+    .brand-mark {
+      width: 38px; height: 38px; flex: 0 0 38px; border: 1px solid rgba(167, 223, 194, .24);
+      border-radius: 12px; background: linear-gradient(145deg, #294638, #1d3329); color: var(--accent-strong);
+      display: grid; place-items: center; box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+    }
+    .brand-mark svg, .nav-note svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .nav-note { display: inline-flex; align-items: center; gap: 9px; color: var(--muted); font-size: 12px; letter-spacing: .025em; white-space: nowrap; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #8bc8ad; box-shadow: 0 0 0 4px rgba(139,200,173,.12); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
+      align-items: center;
+      gap: clamp(34px, 5vw, 68px);
+      padding: clamp(58px, 7.3vw, 92px) 0 clamp(70px, 8vw, 100px);
+    }
+    .copy { min-width: 0; max-width: 590px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; max-width: 100%;
+      border: 1px solid rgba(139,200,173,.25); background: rgba(39,67,53,.48); color: #b4dfc5;
+      border-radius: 999px; padding: 7px 12px; font-size: 10px; font-weight: 760;
+      letter-spacing: .12em; text-transform: uppercase;
+    }
+    .eyebrow svg { width: 14px; height: 14px; flex: 0 0 14px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+    h1 {
+      max-width: 620px; margin: 23px 0 20px;
+      font: 500 clamp(46px, 5.35vw, 72px)/1.045 Georgia, "Times New Roman", serif;
+      letter-spacing: -.055em;
+    }
+    h1 em { color: var(--accent-strong); font-weight: 500; }
+    .intro { max-width: 555px; margin: 0 0 29px; color: var(--muted); font-size: clamp(16px, 1.5vw, 18px); line-height: 1.75; }
+    .actions { display: flex; align-items: center; gap: 17px; flex-wrap: wrap; }
+    .cta {
+      min-height: 50px; display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+      padding: 13px 19px; border: 1px solid rgba(180,232,203,.44); border-radius: 10px;
+      color: var(--accent-ink); background: linear-gradient(135deg, #a6dfc0, #82c5a4);
+      text-decoration: none; font-weight: 760; box-shadow: 0 10px 26px rgba(79,153,112,.19);
+      transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
+    }
+    .cta:hover { transform: translateY(-2px); filter: brightness(1.06); box-shadow: 0 14px 30px rgba(79,153,112,.25); }
+    .cta svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .secondary { padding: 10px 2px; color: var(--muted); text-decoration: none; font-size: 14px; }
+    .secondary:hover { color: var(--accent-strong); text-decoration: underline; text-underline-offset: 4px; }
+    .local-note { display: flex; align-items: flex-start; gap: 10px; max-width: 500px; margin-top: 23px; color: var(--muted-2); font-size: 12px; line-height: 1.65; }
+    .local-note svg { width: 17px; height: 17px; flex: 0 0 17px; margin-top: 2px; stroke: var(--accent); fill: none; stroke-width: 1.8; }
+
+    .visual { position: relative; width: 100%; min-width: 0; max-width: 570px; margin-inline: auto; padding: 10px 12px 30px 0; isolation: isolate; }
+    .orb { position: absolute; z-index: -1; width: min(74%, 340px); aspect-ratio: 1; right: 0; top: -44px; border-radius: 50%; background: radial-gradient(circle, rgba(104,166,128,.18), rgba(59,104,77,.04) 68%, transparent 72%); }
+    .mock {
+      position: relative; overflow: hidden; border: 1px solid #354a40; border-radius: 17px;
+      background: #17221e; box-shadow: var(--shadow);
+    }
+    .mock-top { min-height: 46px; display: flex; align-items: center; gap: 7px; padding: 0 16px; border-bottom: 1px solid #2a3b33; background: #1b2923; }
+    .window-dot { width: 7px; height: 7px; border-radius: 50%; background: #53665a; }
+    .mock-label { margin-left: auto; color: #8da095; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; }
+    .mock-body { display: grid; grid-template-columns: 118px minmax(0, 1fr); min-height: 350px; }
+    .mock-side { min-width: 0; padding: 18px 11px; border-right: 1px solid #2a3b33; background: #15201c; }
+    .mock-side small { display: block; margin: 0 0 12px 4px; color: #809187; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+    .mock-post { overflow: hidden; margin: 4px 0; padding: 8px 8px; border-radius: 6px; color: #91a197; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+    .mock-post.active { background: #294237; color: #c1e4ce; font-weight: 700; }
+    .mock-editor { min-width: 0; padding: 34px clamp(18px, 3vw, 30px) 26px; }
+    .mock-kicker { margin-bottom: 17px; color: #91a397; font-size: 9px; letter-spacing: .15em; text-transform: uppercase; }
+    .mock-editor h2 { margin: 0 0 12px; color: #edf4ef; font: 500 clamp(23px, 2.7vw, 30px)/1.15 Georgia, serif; letter-spacing: -.04em; }
+    .mock-meta { padding-bottom: 18px; border-bottom: 1px solid #2c3b34; color: #899b90; font-size: 9px; }
+    .mock-line { width: 94%; height: 6px; margin-top: 16px; border-radius: 6px; background: #34443b; }
+    .mock-line.short { width: 68%; } .mock-line.mid { width: 82%; }
+    .mock-quote { margin: 20px 0 16px; padding: 10px 0 10px 12px; border-left: 3px solid #80b99b; color: #9fb6a7; font: italic 12px/1.55 Georgia, serif; }
+    .mock-tag { display: inline-block; margin-top: 20px; padding: 4px 8px; border: 1px solid #3b5145; border-radius: 99px; color: #a8c7b3; font-size: 9px; }
+    .floating-card {
+      position: absolute; right: 0; bottom: 0; display: flex; align-items: center; gap: 10px;
+      max-width: calc(100% - 20px); padding: 12px 14px; border: 1px solid #3a4e43; border-radius: 12px;
+      color: #b0c0b6; background: #202e28; box-shadow: 0 14px 36px rgba(0,0,0,.3); font-size: 11px;
+    }
+    .floating-icon { width: 30px; height: 30px; flex: 0 0 30px; display: grid; place-items: center; border-radius: 9px; color: var(--accent-strong); background: #2b4638; }
+    .floating-icon svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+    .floating-card strong { color: #e5f1e9; }
+
+    .section { padding: 66px 0 76px; border-top: 1px solid rgba(173,202,185,.12); }
+    .section-head { max-width: 620px; margin-bottom: 30px; }
+    .section-head .mini { color: var(--accent); font-size: 10px; font-weight: 760; letter-spacing: .15em; text-transform: uppercase; }
+    h2.section-title { margin: 10px 0 12px; font: 500 clamp(30px, 3.8vw, 43px)/1.15 Georgia, serif; letter-spacing: -.04em; }
+    .section-head p { margin: 0; color: var(--muted); }
+    .features { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+    .feature { min-width: 0; padding: 22px; border: 1px solid #2d4037; border-radius: 14px; background: linear-gradient(145deg, rgba(30,46,39,.88), rgba(24,36,31,.88)); }
+    .feature-icon { width: 38px; height: 38px; display: grid; place-items: center; margin-bottom: 17px; border: 1px solid #365044; border-radius: 11px; color: var(--accent-strong); background: #263b30; }
+    .feature-icon svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .feature h3 { margin: 0 0 7px; color: var(--ink); font-size: 15px; letter-spacing: -.01em; }
+    .feature p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+
+    .privacy { display: grid; grid-template-columns: minmax(0,1fr) minmax(230px,.72fr); align-items: center; gap: 36px; margin: 8px 0 72px; padding: 30px 34px; border: 1px solid #3a5546; border-radius: 18px; background: linear-gradient(130deg, #20362b, #1b2d25); }
+    .privacy h2 { margin: 0 0 10px; color: #e9f3eb; font: 500 30px/1.16 Georgia, serif; letter-spacing: -.035em; }
+    .privacy p { max-width: 660px; margin: 0; color: #b1c5b7; font-size: 13px; line-height: 1.75; }
+    .privacy-facts { display: grid; gap: 11px; color: #c4d7c9; font-size: 12px; }
+    .privacy-facts span { display: flex; align-items: flex-start; gap: 9px; }
+    .privacy-facts svg { width: 16px; height: 16px; flex: 0 0 16px; margin-top: 2px; stroke: var(--accent-strong); fill: none; stroke-width: 2; }
+
+    footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; padding: 23px 0 30px; border-top: 1px solid rgba(173,202,185,.12); color: var(--muted-2); font-size: 12px; }
+    footer a { color: var(--accent-strong); text-decoration: none; }
+    footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+    @media (max-width: 940px) {
+      .hero { grid-template-columns: minmax(0,1fr); gap: 46px; padding-top: 62px; }
+      .copy { max-width: 720px; }
+      .visual { width: min(100%, 610px); }
+      .features { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .privacy { grid-template-columns: minmax(0,1fr); gap: 22px; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: calc(100% - 36px); }
+      .nav { min-height: 68px; }
+      .nav-note { gap: 7px; font-size: 10px; }
+      .hero { gap: 36px; padding: 48px 0 58px; }
+      h1 { margin-top: 20px; font-size: clamp(43px, 12vw, 60px); }
+      .intro { font-size: 16px; }
+      .actions { align-items: stretch; flex-direction: column; gap: 10px; }
+      .cta { width: 100%; }
+      .secondary { text-align: center; }
+      .visual { padding-right: 0; padding-bottom: 28px; }
+      .mock-body { grid-template-columns: 88px minmax(0,1fr); min-height: 310px; }
+      .mock-side { padding: 14px 7px; }
+      .mock-editor { padding: 27px 16px 23px; }
+      .mock-editor h2 { font-size: 23px; }
+      .floating-card { right: 7px; bottom: 0; }
+      .features { grid-template-columns: minmax(0,1fr); }
+      .section { padding: 52px 0 58px; }
+      .privacy { margin-bottom: 54px; padding: 24px 20px; }
+      .privacy h2 { font-size: 27px; }
+      footer { padding-bottom: 24px; }
+    }
+    @media (max-width: 380px) {
+      .nav-note { max-width: 118px; white-space: normal; line-height: 1.25; }
+      .eyebrow { font-size: 9px; letter-spacing: .09em; }
+      .mock-body { grid-template-columns: 76px minmax(0,1fr); }
+      .mock-post { padding-inline: 5px; font-size: 8px; }
+      .mock-editor { padding-inline: 12px; }
+      .mock-kicker { font-size: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="./index.html" aria-label="Locally Blog home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19c7-1 12-6 14-14-8 2-13 7-14 14Z"/><path d="M5 19c3-4 6-6 10-8"/><path d="M4 21h15"/></svg></span>
+      <span>Locally Blog</span>
+    </a>
+    <div class="nav-note"><span class="dot" aria-hidden="true"></span><span>Local-first writing space</span></div>
+  </header>
+
+  <main>
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="copy">
+        <div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg> Private by design · Stored locally</div>
+        <h1 id="hero-title">Your words deserve a <em>quieter</em> place.</h1>
+        <p class="intro">A calm, personal blogging studio for writing, shaping, and keeping your ideas. No account to create, no publishing pressure—just your words and the tools to make them yours.</p>
+        <div class="actions">
+          <a class="cta" href="./Locally%20Blog.html">Open Locally Blog <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          <a class="secondary" href="#how-it-works">See how it works</a>
+        </div>
+        <div class="local-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg><span>Your posts stay in this browser on this device. They are not automatically uploaded, published, or synced to the cloud.</span></div>
+      </div>
+
+      <div class="visual" role="img" aria-label="Illustration of the Locally Blog editor with a post list and a writing canvas">
+        <div class="orb" aria-hidden="true"></div>
+        <div class="mock" aria-hidden="true">
+          <div class="mock-top"><span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span><span class="mock-label">Your writing desk</span></div>
+          <div class="mock-body">
+            <aside class="mock-side"><small>Your posts</small><div class="mock-post active">A small beginning</div><div class="mock-post">Notes from Sunday</div><div class="mock-post">The long way home</div><div class="mock-post">Ideas to revisit</div></aside>
+            <div class="mock-editor">
+              <div class="mock-kicker">A personal journal · 4 min read</div>
+              <h2>A small beginning</h2>
+              <div class="mock-meta">A quiet place to collect thoughts</div>
+              <div class="mock-line"></div><div class="mock-line mid"></div><div class="mock-line short"></div>
+              <div class="mock-quote">“A page does not need to be perfect. It only needs to begin.”</div>
+              <div class="mock-line"></div><div class="mock-line mid"></div><div class="mock-tag"># reflections</div>
+            </div>
+          </div>
+        </div>
+        <div class="floating-card"><span class="floating-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></span><span>One idea at a time.<br><strong>Always yours.</strong></span></div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="how-it-works" aria-labelledby="features-title">
+      <div class="section-head"><span class="mini">A simple writing routine</span><h2 class="section-title" id="features-title">Everything you need. Nothing in your way.</h2><p>Write freely, make each post your own, and keep a copy of your work whenever you need it.</p></div>
+      <div class="features">
+        <article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></div><h3>A focused editor</h3><p>Format your writing, add images, tables, math, footnotes, and embeds, then preview it as a clean article.</p></article>
+        <article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3Z"/><path d="M9 12h6"/></svg></div><h3>Local by default</h3><p>Your drafts are saved in this browser's local IndexedDB storage. The app does not create an account or publish posts for you.</p></article>
+        <article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 19v2h14v-2"/></svg></div><h3>Your work travels with you</h3><p>Export individual posts, a complete site, or a backup file so you can keep a separate copy and move your work.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap privacy" aria-labelledby="privacy-title">
+      <div><h2 id="privacy-title">Private means local—not magic.</h2><p>Locally Blog is a browser-based workspace. Posts are stored in the browser profile you use to open Locally Blog. They are not automatically sent to a blogging service. This is local storage, not encrypted or password-protected storage: someone with access to your device or browser profile may also be able to access it. Export a backup before clearing browser data or changing devices.</p></div>
+      <div class="privacy-facts"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>No sign-up or cloud account required</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>No automatic public publishing</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Manual export and backup options</span></div>
+    </section>
+  </main>
+
+  <footer class="wrap"><span>Locally Blog · A small home for your ideas</span><a href="./Locally%20Blog.html">Go to Locally Blog ↗</a></footer>
+</body>
+</html>
